@@ -726,6 +726,9 @@ h1 em {
   color: var(--yellow);
   font-size: 19px;
 }
+.mobile-credits {
+  display: none;
+}
 .credits-section {
   padding-bottom: 110px;
 }
@@ -1650,26 +1653,58 @@ h1 em {
     font-size: 11px;
     margin-top: 20px;
   }
-  .credit-row {
-    grid-template-columns: 70px 1fr;
+  .credits-list {
+    display: none;
+  }
+  .mobile-credits {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .credit-track {
+    display: flex;
     gap: 12px;
-    padding: 22px 0;
+    margin-top: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
   }
-  .credit-row h3 {
-    font-size: 15px;
+  .credit-card {
+    flex: 0 0 90%;
+    display: grid;
+    min-height: 165px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    perspective: 800px;
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .credit-row h3 > span {
-    font-size: 9px;
+  .credit-face {
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: var(--pink);
+    color: var(--navy);
+    border-radius: 18px;
+    font-size: 19px;
+    font-weight: 700;
+    backface-visibility: hidden;
+    pointer-events: none;
+    transition: transform 400ms ease;
   }
-  .credit-year {
-    font-size: 8px;
-    letter-spacing: 0.5px;
+  .credit-face small {
+    font-size: 12px;
   }
-  .credit-role {
-    grid-column: 2;
-    text-align: left;
-    font-size: 9px;
-    padding-top: 0;
+  .credit-back {
+    background: var(--yellow);
+    transform: rotateY(180deg);
+  }
+  .credit-card[aria-pressed="true"] .credit-face {
+    transform: rotateY(-180deg);
+  }
+  .credit-card[aria-pressed="true"] .credit-back {
+    transform: rotateY(0);
   }
   .photo-section {
     padding-bottom: 60px;
