@@ -116,36 +116,6 @@ const credits = [
   ],
 ];
 
-function MobileCredits() {
-  const [flipped, setFlipped] = useState(null);
-
-  return (
-    <div className="mobile-credits">
-      <p>Tap to flip · Swipe for more</p>
-      <div className="credit-track">
-        {credits.map(([year, studio, role, project], index) => (
-          <button
-            key={studio + year}
-            className="credit-card"
-            aria-pressed={flipped === index}
-            aria-label={`${studio}, ${year}, ${role}, ${project}. Flip credit`}
-            onClick={() => setFlipped(flipped === index ? null : index)}
-          >
-            <span className="credit-face">
-              <small>{year}</small>
-              {studio}
-            </span>
-            <span className="credit-face credit-back">
-              <small>{role}</small>
-              {project}
-            </span>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function Arrow() {
   return (
     <span className="arrow-icon" aria-hidden="true">
@@ -929,7 +899,6 @@ function App() {
               Built alongside talented teams.
             </p>
           </div>
-          <MobileCredits />
           <div className="credits-list">
             {credits.map(([year, studio, role, credit]) => (
               <div className="credit-row" key={studio + year} data-reveal>
